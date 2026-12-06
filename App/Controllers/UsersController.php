@@ -5,10 +5,16 @@ declare(strict_types=1);
 namespace App\Controllers;
 
 use App\Libraries\Controller;
+use App\Models\UserModel;
 
 class UsersController extends Controller
 {
-    public function __construct() {}
+    private UserModel $userModel;
+
+    public function __construct()
+    {
+        $this->userModel = $this->model('UserModel');
+    }
 
     public function index()
     {
@@ -26,20 +32,20 @@ class UsersController extends Controller
                 'name_err' => '',
                 'email_err' => '',
                 'password_err' => '',
-                'confirm_password_err' => '',
-                'csrf_token' => $this->generateCsrfToken()
+                'confirm_password_err' => ''
             ];
 
             echo $this->view('users/register', $data);
             return;
         }
 
-        // Validate CSRF
-        if (!$this->validateCsrf($_POST['csrf_token'] ?? '')) {
-            http_response_code(403);
-            echo 'Invalid request';
-            return;
-        }
+        // TODO: Implement session for CSRF protection
+        // // Validate CSRF
+        // if (!$this->validateCsrf($_POST['csrf_token'] ?? '')) {
+        //     http_response_code(403);
+        //     echo 'Invalid request';
+        //     return;
+        // }
 
         // Sanitize only string fields - NOT password
         $data = [
@@ -61,8 +67,14 @@ class UsersController extends Controller
             $valid = false;
         }
 
-        if (empty($data['email']) || !filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
+        if (empty($data['email'])) {
+            $data['email_err'] = 'Email is required';
+            $valid = false;
+        } elseif (!filter_var($data['email'], FILTER_VALIDATE_EMAIL)) {
             $data['email_err'] = 'Valid email is required';
+            $valid = false;
+        } elseif ($this->userModel->findUserByEmail($data['email'])) {
+            $data['email_err'] = 'Email is already used';
             $valid = false;
         }
 
@@ -96,20 +108,20 @@ class UsersController extends Controller
                 'email' => '',
                 'password' => '',
                 'email_err' => '',
-                'password_err' => '',
-                'csrf_token' => $this->generateCsrfToken()
+                'password_err' => ''
             ];
 
             echo $this->view('users/login', $data);
             return;
         }
 
-        // Validate CSRF
-        if (!$this->validateCsrf($_POST['csrf_token'] ?? '')) {
-            http_response_code(403);
-            echo 'Invalid request';
-            return;
-        }
+        // TODO: Implement session for CSRF protection
+        // // Validate CSRF
+        // if (!$this->validateCsrf($_POST['csrf_token'] ?? '')) {
+        //     http_response_code(403);
+        //     echo 'Invalid request';
+        //     return;
+        // }
 
         $data = [
             'email' => $this->sanitizeEmail($_POST['email'] ?? ''),
