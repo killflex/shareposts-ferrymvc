@@ -10,9 +10,9 @@ function dd(mixed $value)
     die();
 }
 
-function e(string $value)
+function e(string $value): string
 {
-    echo htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
+    return htmlspecialchars($value, ENT_QUOTES, 'UTF-8');
 }
 
 function urlroot(string $path = ''): string

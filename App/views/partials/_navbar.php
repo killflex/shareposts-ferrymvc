@@ -25,9 +25,9 @@
                     <li class="nav-item">
                         <a class="nav-link" href="<?= urlroot('users/login') ?>">Login</a>
                     </li>
-                    <li class="nav-item justify-content-center">
-                        <input type="checkbox" class="checkbox" id="checkbox">
-                        <label for="checkbox" class="checkbox-label">
+                    <li class="nav-item d-flex align-items-center">
+                        <input type="checkbox" class="checkbox" id="theme-toggle" aria-label="Toggle dark mode">
+                        <label for="theme-toggle" class="checkbox-label mb-0">
                             <i class="fas fa-moon"></i>
                             <i class="fas fa-sun"></i>
                             <span class="ball"></span>
