@@ -34,3 +34,10 @@ function sitename(): string
 {
     return 'SharePosts';
 }
+
+function redirect(string $page = '', int $statusCode = 302)
+{
+    http_response_code($statusCode);
+    header('location: ' . urlroot($page));
+    exit;
+}

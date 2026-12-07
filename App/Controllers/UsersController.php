@@ -94,11 +94,10 @@ class UsersController extends Controller
             return;
         }
 
-        // TODO: Check email uniqueness, save user with password_hash()
-        // $hashedPassword = password_hash($data['password'], PASSWORD_DEFAULT);
+        $data['password'] = password_hash($data['password'], PASSWORD_DEFAULT);
 
-        // Redirect to login on success
-        header('Location: ' . urlroot('users/login'));
+        $this->userModel->register($data['name'], $data['email'], $data['password']);
+        redirect('users/login');
     }
 
     public function login()
@@ -150,7 +149,7 @@ class UsersController extends Controller
 
         // TODO: Verify user with password_verify()
         // Redirect on success
-        header('Location: ' . urlroot());
+        redirect();
     }
 
     private function sanitizeString(string $value): string

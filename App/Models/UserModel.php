@@ -15,6 +15,15 @@ class UserModel
         $this->db = new Database;
     }
 
+    public function register(string $name, string $email, string $password)
+    {
+        $this->db->query('INSERT INTO users (name, email, password) VALUES(:name, :email, :password)');
+        $this->db->bind(':name', $name);
+        $this->db->bind(':email', $email);
+        $this->db->bind(':password', $password);
+
+        $this->db->execute();
+    }
     public function findUserByEmail(string $email)
     {
         $this->db->query('SELECT * FROM users WHERE email = :email');
