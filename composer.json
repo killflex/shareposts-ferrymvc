@@ -21,7 +21,8 @@
     },
     "files": [
       "App/functions.php",
-      "App/Config/config.php"
+      "App/Config/config.php",
+      "App/Helpers/session_helper.php"
     ]
   },
   "require": {}

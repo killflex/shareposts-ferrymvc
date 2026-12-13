@@ -1,5 +1,7 @@
 <?php require partials('_header.php'); ?>
 
+<?php flash('login_success')  ?>
+
 <div class="py-5 mb-4 bg-light rounded-3">
     <div class="container py-5">
         <h1 class="display-5 fw-bold"><?= e($title) ?></h1>

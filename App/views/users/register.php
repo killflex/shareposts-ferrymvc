@@ -20,6 +20,7 @@ $confirmPasswordErr = $confirm_password_err ?? '';
                 </div>
 
                 <form action="<?= urlroot('users/register') ?>" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= e($csrf_token ?? '') ?>">
                     <div class="mb-3">
                         <label for="name" class="form-label">Name</label>
                         <input

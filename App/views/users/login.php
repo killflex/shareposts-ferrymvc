@@ -4,6 +4,7 @@
 $email = $email ?? '';
 $emailErr = $email_err ?? '';
 $passwordErr = $password_err ?? '';
+$loginErr = $login_err ?? '';
 ?>
 
 <main class="register-page py-4 py-lg-5">
@@ -11,11 +12,18 @@ $passwordErr = $password_err ?? '';
         <div class="col-12 col-md-9 col-lg-5 col-xl-4">
             <section class="register-card">
                 <div class="mb-4">
+                    <?php flash('register_success') ?>
+                    <?php if ($loginErr !== ''): ?>
+                        <div class="alert theme-danger" role="alert">
+                            <?= e($loginErr) ?>
+                        </div>
+                    <?php endif; ?>
                     <h2 class="h3 mb-2">Log in to your account</h2>
                     <p class="text-body-secondary mb-0">Enter your details to continue.</p>
                 </div>
 
                 <form action="<?= urlroot('users/login') ?>" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= e($csrf_token ?? '') ?>">
                     <div class="mb-3">
                         <label for="email" class="form-label">Email address</label>
                         <input
