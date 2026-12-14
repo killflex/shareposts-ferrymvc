@@ -13,18 +13,21 @@ class PagesController extends Controller
 
     public function index()
     {
-
-        echo $this->view('pages/index', [
+        $data = [
             'title' => 'SharePosts',
             'description' => 'Simple social network built on the FerryMVC PHP framework',
-        ]);
+        ];
+
+        echo $this->view('pages/index', $data);
     }
 
     public function about()
     {
-        echo $this->view('pages/about', [
+        $data = [
             'title' => 'About Us',
             'description' => 'App to share posts with other users',
-        ]);
+        ];
+
+        echo $this->view('pages/about', $data);
     }
 }

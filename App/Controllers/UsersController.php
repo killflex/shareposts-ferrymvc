@@ -28,7 +28,7 @@ class UsersController extends Controller
             return;
         }
 
-        if (!$this->validateCsrf($_POST['csrf_token'] ?? '')) {
+        if (!validateCsrf($_POST['csrf_token'] ?? '')) {
             http_response_code(403);
             echo 'Invalid request';
             return;
@@ -50,14 +50,14 @@ class UsersController extends Controller
                 'email_err' => '',
                 'password_err' => '',
                 'confirm_password_err' => '',
-                'csrf_token' => $this->generateCsrfToken()
+                'csrf_token' => generateCsrfToken()
             ];
 
             echo $this->view('users/register', $data);
             return;
         }
 
-        if (!$this->validateCsrf($_POST['csrf_token'] ?? '')) {
+        if (!validateCsrf($_POST['csrf_token'] ?? '')) {
             http_response_code(403);
             echo 'Invalid request';
             return;
@@ -65,8 +65,8 @@ class UsersController extends Controller
 
         // Sanitize only string fields - NOT password
         $data = [
-            'name' => $this->sanitizeString($_POST['name'] ?? ''),
-            'email' => $this->sanitizeEmail($_POST['email'] ?? ''),
+            'name' => trim((string) ($_POST['name'] ?? '')),
+            'email' => trim((string) ($_POST['email'] ?? '')),
             'password' => $_POST['password'] ?? '', // Don't sanitize - will be hashed
             'confirm_password' => $_POST['confirm_password'] ?? '',
             'name_err' => '',
@@ -105,7 +105,7 @@ class UsersController extends Controller
         }
 
         if (!$valid) {
-            $data['csrf_token'] = $this->generateCsrfToken();
+            $data['csrf_token'] = generateCsrfToken();
             echo $this->view('users/register', $data);
             return;
         }
@@ -114,7 +114,7 @@ class UsersController extends Controller
 
         if (!$this->userModel->register($data['name'], $data['email'], $hashedPassword)) {
             $data['email_err'] = 'Could not create account. Try again.';
-            $data['csrf_token'] = $this->generateCsrfToken();
+            $data['csrf_token'] = generateCsrfToken();
             echo $this->view('users/register', $data);
             return;
         }
@@ -131,21 +131,21 @@ class UsersController extends Controller
                 'password' => '',
                 'email_err' => '',
                 'password_err' => '',
-                'csrf_token' => $this->generateCsrfToken()
+                'csrf_token' => generateCsrfToken()
             ];
 
             echo $this->view('users/login', $data);
             return;
         }
 
-        if (!$this->validateCsrf($_POST['csrf_token'] ?? '')) {
+        if (!validateCsrf($_POST['csrf_token'] ?? '')) {
             http_response_code(403);
             echo 'Invalid request';
             return;
         }
 
         $data = [
-            'email' => $this->sanitizeEmail($_POST['email'] ?? ''),
+            'email' => trim((string)($_POST['email'] ?? '')),
             'password' => $_POST['password'] ?? '',
             'email_err' => '',
             'password_err' => ''
@@ -167,7 +167,7 @@ class UsersController extends Controller
         }
 
         if (!$valid) {
-            $data['csrf_token'] = $this->generateCsrfToken();
+            $data['csrf_token'] = generateCsrfToken();
             echo $this->view('users/login', $data);
             return;
         }
@@ -176,7 +176,7 @@ class UsersController extends Controller
 
         if ($user === null) {
             $data['login_err'] = 'Invalid email or password';
-            $data['csrf_token'] = $this->generateCsrfToken();
+            $data['csrf_token'] = generateCsrfToken();
 
             echo $this->view('users/login', $data);
             return;
@@ -186,30 +186,7 @@ class UsersController extends Controller
 
         loginUser((int) $user->id, $user->name, $user->email);
 
-        flash('login_success', 'Welcome Back');
-        redirect();
-    }
-
-    private function sanitizeString(string $value): string
-    {
-        return trim($value);
-    }
-
-    private function sanitizeEmail(string $value): string
-    {
-        return trim($value);
-    }
-
-    private function generateCsrfToken(): string
-    {
-        if (empty($_SESSION['csrf_token'])) {
-            $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
-        }
-        return $_SESSION['csrf_token'];
-    }
-
-    private function validateCsrf(string $token): bool
-    {
-        return isset($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $token);
+        flash('login_success', 'Welcome Back ' . $user->name);
+        redirect('posts');
     }
 }
